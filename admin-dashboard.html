@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: Arial; padding:20px; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { border:1px solid #ddd; padding:10px; }
+    th { background:#1e88e5; color:white; }
+    button { padding:5px 10px; }
+  </style>
+</head>
+
+<body>
+
+<h2>Registered Students</h2>
+
+<table id="studentTable">
+  <tr>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Course</th>
+    <th>Delete</th>
+  </tr>
+</table>
+
+<button onclick="clearAll()" style="margin-top:20px;">Clear All Students</button>
+
+<script>
+function loadStudents() {
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+  let table = document.getElementById("studentTable");
+
+  students.forEach((s, index) => {
+    let row = `<tr>
+      <td>${s.name}</td>
+      <td>${s.phone}</td>
+      <td>${s.course}</td>
+      <td><button onclick="deleteStudent(${index})">Delete</button></td>
+    </tr>`;
+    table.innerHTML += row;
+  });
+}
+
+function deleteStudent(i) {
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+  students.splice(i, 1);
+  localStorage.setItem("students", JSON.stringify(students));
+  location.reload();
+}
+
+function clearAll() {
+  if (confirm("Delete all students?")) {
+    localStorage.removeItem("students");
+    location.reload();
+  }
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

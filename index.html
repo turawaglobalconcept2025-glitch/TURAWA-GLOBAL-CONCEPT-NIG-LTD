@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURAWA GLOBAL CONCEPT NIG LTD</title>
+  <style>
+    body { margin: 0; font-family: Arial; background: #f4f6f9; }
+    header { background: linear-gradient(135deg,#0f3c6e,#1e88e5); color:white; text-align:center; padding:25px 10px; }
+    h1 { margin:5px 0; font-size:24px; }
+    h2 { color:#1e88e5; margin-top:0; }
+    section { background:white; margin:15px; padding:15px; border-radius:8px; }
+    .btn { background:#1e88e5; color:white; padding:10px 15px; text-decoration:none; border-radius:5px; }
+    input, select { width:100%; padding:8px; margin:5px 0; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>TURAWA GLOBAL CONCEPT NIG LTD</h1>
+  <p>Your Complete Computer Partner</p>
+  <p>Professional ICT Solutions</p>
+</header>
+
+<section id="register">
+  <h2>Online Registration</h2>
+
+  <form id="regForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="text" id="address" placeholder="Home Address">
+    <input type="text" id="nin" placeholder="NIN Number">
+    <input type="date" id="dob">
+    <input type="text" id="state" placeholder="State">
+    <input type="text" id="lga" placeholder="Local Government">
+
+    <select id="course" required>
+      <option>Select Course</option>
+      <option>Basic Computer</option>
+      <option>Graphic Design</option>
+      <option>Desktop Publishing</option>
+      <option>NIN Service</option>
+      <option>Cyber Security</option>
+      <option>Web Design</option>
+    </select>
+
+    <button class="btn" type="submit">Submit Registration</button>
+  </form>
+</section>
+
+<a href="admin-login.html" class="btn" style="margin:20px; display:block; text-align:center;">
+  Admin Login
+</a>
+
+<script>
+document.getElementById("regForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let student = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        address: document.getElementById("address").value,
+        nin: document.getElementById("nin").value,
+        dob: document.getElementById("dob").value,
+        state: document.getElementById("state").value,
+        lga: document.getElementById("lga").value,
+        course: document.getElementById("course").value
+    };
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    students.push(student);
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Registration Successful!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
